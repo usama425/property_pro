@@ -1,0 +1,299 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-11-02 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "company",
+  "column_break_2",
+  "cost_center",
+  "section_break_3",
+  "rent_item",
+  "late_fee_item",
+  "column_break_4",
+  "maintenance_item",
+  "taxes_and_charges",
+  "section_break_5",
+  "invoice_days_before",
+  "auto_submit_invoices",
+  "column_break_6",
+  "email_invoice_to_tenant",
+  "section_break_7",
+  "default_grace_days",
+  "default_late_fee_type",
+  "column_break_8",
+  "default_late_fee_value",
+  "section_break_9",
+  "security_deposit_account",
+  "deposit_deduction_account",
+  "column_break_10",
+  "owner_payout_account",
+  "section_break_11",
+  "renewal_alert_days",
+  "manager_email",
+  "column_break_12",
+  "allow_tenant_maintenance_requests",
+  "section_break_13",
+  "sla_urgent_hours",
+  "sla_high_hours",
+  "column_break_14",
+  "sla_medium_hours",
+  "sla_low_hours"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Company"
+  },
+  {
+   "description": "Rent invoices, deposits and owner payouts are posted in this company.",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "description": "Service items used on rent invoices. Use <b>Create Default Items</b> to set them up automatically.",
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Billing Items"
+  },
+  {
+   "fieldname": "rent_item",
+   "fieldtype": "Link",
+   "label": "Rent Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "late_fee_item",
+   "fieldtype": "Link",
+   "label": "Late Fee Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "maintenance_item",
+   "fieldtype": "Link",
+   "label": "Maintenance Recharge Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "taxes_and_charges",
+   "fieldtype": "Link",
+   "label": "Sales Taxes Template",
+   "options": "Sales Taxes and Charges Template"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Rent Invoicing"
+  },
+  {
+   "default": "5",
+   "fieldname": "invoice_days_before",
+   "fieldtype": "Int",
+   "label": "Raise Invoice (Days Before Due Date)"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_submit_invoices",
+   "fieldtype": "Check",
+   "label": "Submit Rent Invoices Automatically"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "email_invoice_to_tenant",
+   "fieldtype": "Check",
+   "label": "Email Invoice to Tenant"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Late Fee Defaults"
+  },
+  {
+   "default": "5",
+   "fieldname": "default_grace_days",
+   "fieldtype": "Int",
+   "label": "Grace Period (Days)"
+  },
+  {
+   "default": "Percentage",
+   "fieldname": "default_late_fee_type",
+   "fieldtype": "Select",
+   "label": "Late Fee Type",
+   "options": "Fixed\nPercentage"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "2",
+   "description": "Fixed amount, or percentage of the overdue amount.",
+   "fieldname": "default_late_fee_value",
+   "fieldtype": "Float",
+   "label": "Late Fee Value"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Accounts"
+  },
+  {
+   "description": "Liability account that holds tenant deposits until they are refunded.",
+   "fieldname": "security_deposit_account",
+   "fieldtype": "Link",
+   "label": "Security Deposit Liability Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "deposit_deduction_account",
+   "fieldtype": "Link",
+   "label": "Deposit Deduction Income Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Debited when an Owner Statement is submitted; the owner (Supplier) is credited.",
+   "fieldname": "owner_payout_account",
+   "fieldtype": "Link",
+   "label": "Owner Payout Expense Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break",
+   "label": "Alerts"
+  },
+  {
+   "default": "60",
+   "fieldname": "renewal_alert_days",
+   "fieldtype": "Int",
+   "label": "Lease Renewal Alert (Days Before End)"
+  },
+  {
+   "fieldname": "manager_email",
+   "fieldtype": "Data",
+   "label": "Property Manager Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_tenant_maintenance_requests",
+   "fieldtype": "Check",
+   "label": "Tenants Can Raise Maintenance Requests from Portal"
+  },
+  {
+   "fieldname": "section_break_13",
+   "fieldtype": "Section Break",
+   "label": "Maintenance SLA (Hours to Resolve)"
+  },
+  {
+   "default": "4",
+   "fieldname": "sla_urgent_hours",
+   "fieldtype": "Int",
+   "label": "Urgent"
+  },
+  {
+   "default": "24",
+   "fieldname": "sla_high_hours",
+   "fieldtype": "Int",
+   "label": "High"
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "72",
+   "fieldname": "sla_medium_hours",
+   "fieldtype": "Int",
+   "label": "Medium"
+  },
+  {
+   "default": "168",
+   "fieldname": "sla_low_hours",
+   "fieldtype": "Int",
+   "label": "Low"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Property Setup",
+ "name": "Property Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Property Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

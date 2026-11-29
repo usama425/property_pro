@@ -1,0 +1,394 @@
+{
+ "charts": [
+  {
+   "chart_name": "Units by Status",
+   "label": "Units by Status"
+  },
+  {
+   "chart_name": "Maintenance Requests Trend",
+   "label": "Maintenance Requests Trend"
+  },
+  {
+   "chart_name": "Units by Property",
+   "label": "Units by Property"
+  },
+  {
+   "chart_name": "Maintenance by Category",
+   "label": "Maintenance by Category"
+  }
+ ],
+ "content": "[{\"id\": \"pp00000000\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Portfolio at a Glance</b></span>\", \"col\": 12}}, {\"id\": \"pp00000001\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Units\", \"col\": 4}}, {\"id\": \"pp00000002\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Occupied Units\", \"col\": 4}}, {\"id\": \"pp00000003\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Vacant Units\", \"col\": 4}}, {\"id\": \"pp00000004\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Leases\", \"col\": 4}}, {\"id\": \"pp00000005\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Maintenance Requests\", \"col\": 4}}, {\"id\": \"pp00000006\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Rent Outstanding\", \"col\": 4}}, {\"id\": \"pp00000007\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"pp00000008\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Quick Access</b></span>\", \"col\": 12}}, {\"id\": \"pp00000009\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Occupancy Board\", \"col\": 4}}, {\"id\": \"pp00000010\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Lease Contract\", \"col\": 4}}, {\"id\": \"pp00000011\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Property Unit\", \"col\": 4}}, {\"id\": \"pp00000012\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Maintenance Request\", \"col\": 4}}, {\"id\": \"pp00000013\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rent Roll\", \"col\": 4}}, {\"id\": \"pp00000014\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Tenant Aging\", \"col\": 4}}, {\"id\": \"pp00000015\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"pp00000016\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Units by Status\", \"col\": 6}}, {\"id\": \"pp00000017\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Maintenance Requests Trend\", \"col\": 6}}, {\"id\": \"pp00000018\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Units by Property\", \"col\": 6}}, {\"id\": \"pp00000019\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Maintenance by Category\", \"col\": 6}}, {\"id\": \"pp00000020\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"pp00000021\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Masters, Transactions & Reports</b></span>\", \"col\": 12}}, {\"id\": \"pp00000022\", \"type\": \"card\", \"data\": {\"card_name\": \"Properties\", \"col\": 4}}, {\"id\": \"pp00000023\", \"type\": \"card\", \"data\": {\"card_name\": \"Leasing\", \"col\": 4}}, {\"id\": \"pp00000024\", \"type\": \"card\", \"data\": {\"card_name\": \"Maintenance\", \"col\": 4}}, {\"id\": \"pp00000025\", \"type\": \"card\", \"data\": {\"card_name\": \"Accounting\", \"col\": 4}}, {\"id\": \"pp00000026\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"pp00000027\", \"type\": \"card\", \"data\": {\"card_name\": \"Settings\", \"col\": 4}}]",
+ "creation": "2026-11-02 10:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "assets",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "PropertyPro",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Properties",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Property",
+   "link_count": 0,
+   "link_to": "Property",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Property Unit",
+   "link_count": 0,
+   "link_to": "Property Unit",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Property Owner",
+   "link_count": 0,
+   "link_to": "Property Owner",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Unit Type",
+   "link_count": 0,
+   "link_to": "Unit Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Amenity",
+   "link_count": 0,
+   "link_to": "Amenity",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Leasing",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Tenant",
+   "link_count": 0,
+   "link_to": "Tenant",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lease Contract",
+   "link_count": 0,
+   "link_to": "Lease Contract",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Security Deposit",
+   "link_count": 0,
+   "link_to": "Security Deposit",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lease Termination",
+   "link_count": 0,
+   "link_to": "Lease Termination",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Maintenance",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Maintenance Request",
+   "link_count": 0,
+   "link_to": "Maintenance Request",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Maintenance Category",
+   "link_count": 0,
+   "link_to": "Maintenance Category",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Accounting",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Owner Statement",
+   "link_count": 0,
+   "link_to": "Owner Statement",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Sales Invoice",
+   "link_count": 0,
+   "link_to": "Sales Invoice",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Payment Entry",
+   "link_count": 0,
+   "link_to": "Payment Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Occupancy Summary",
+   "link_count": 0,
+   "link_to": "Occupancy Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Rent Roll",
+   "link_count": 0,
+   "link_to": "Rent Roll",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Tenant Aging",
+   "link_count": 0,
+   "link_to": "Tenant Aging",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Lease Expiry",
+   "link_count": 0,
+   "link_to": "Lease Expiry",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Maintenance Analysis",
+   "link_count": 0,
+   "link_to": "Maintenance Analysis",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Settings",
+   "link_count": 1,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Property Settings",
+   "link_count": 0,
+   "link_to": "Property Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Property Setup",
+ "name": "PropertyPro",
+ "number_cards": [
+  {
+   "label": "Total Units",
+   "number_card_name": "Total Units"
+  },
+  {
+   "label": "Occupied Units",
+   "number_card_name": "Occupied Units"
+  },
+  {
+   "label": "Vacant Units",
+   "number_card_name": "Vacant Units"
+  },
+  {
+   "label": "Active Leases",
+   "number_card_name": "Active Leases"
+  },
+  {
+   "label": "Open Maintenance Requests",
+   "number_card_name": "Open Maintenance Requests"
+  },
+  {
+   "label": "Rent Outstanding",
+   "number_card_name": "Rent Outstanding"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Property Manager"
+  },
+  {
+   "role": "Leasing Agent"
+  },
+  {
+   "role": "Maintenance Technician"
+  },
+  {
+   "role": "Accounts User"
+  },
+  {
+   "role": "Accounts Manager"
+  }
+ ],
+ "sequence_id": 10.0,
+ "shortcuts": [
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Occupancy Board",
+   "link_to": "occupancy-board",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Lease Contract",
+   "link_to": "Lease Contract",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Property Unit",
+   "link_to": "Property Unit",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Maintenance Request",
+   "link_to": "Maintenance Request",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "Rent Roll",
+   "link_to": "Rent Roll",
+   "stats_filter": "",
+   "type": "Report"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "label": "Tenant Aging",
+   "link_to": "Tenant Aging",
+   "stats_filter": "",
+   "type": "Report"
+  }
+ ],
+ "title": "PropertyPro"
+}

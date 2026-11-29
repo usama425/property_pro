@@ -1,0 +1,122 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("Maintenance Requests") }}{% endblock %}
+
+{% block page_content %}
+<div class="pp-portal">
+	<h1 class="pp-portal-title">{{ _("Maintenance Requests") }}</h1>
+
+	{% if not tenant %}
+		<div class="alert alert-warning">{{ _("Your login is not linked to a tenant record yet. Please contact the property office.") }}</div>
+	{% else %}
+
+	{% if allow_new and units %}
+	<section class="pp-card">
+		<h2 class="pp-card-title">{{ _("Report an Issue") }}</h2>
+		<form id="pp-request-form" class="pp-form" novalidate>
+			<div class="pp-form-row">
+				<label>{{ _("Unit") }}
+					<select class="form-control" name="property_unit" required>
+						{% for u in units %}<option value="{{ u }}">{{ u }}</option>{% endfor %}
+					</select>
+				</label>
+				<label>{{ _("Category") }}
+					<select class="form-control" name="category">
+						<option value="">{{ _("Not sure") }}</option>
+						{% for c in categories %}<option value="{{ c }}">{{ _(c) }}</option>{% endfor %}
+					</select>
+				</label>
+			</div>
+			<label>{{ _("Subject") }}
+				<input class="form-control" name="subject" maxlength="140" required placeholder="{{ _('e.g. Kitchen tap leaking') }}">
+			</label>
+			<label>{{ _("Description") }}
+				<textarea class="form-control" name="description" rows="4" required
+					placeholder="{{ _('What is wrong, where, and since when?') }}"></textarea>
+			</label>
+			<div class="pp-form-actions">
+				<button type="submit" class="btn btn-primary">{{ _("Submit Request") }}</button>
+				<span class="pp-form-msg" role="status" aria-live="polite"></span>
+			</div>
+		</form>
+	</section>
+	{% elif allow_new %}
+		<p class="text-muted">{{ _("You need an active lease to raise a request.") }}</p>
+	{% endif %}
+
+	<h2 class="pp-subtitle">{{ _("Your Requests") }}</h2>
+	{% if not requests %}
+		<p class="text-muted">{{ _("No requests yet.") }}</p>
+	{% else %}
+	<div class="table-responsive">
+	<table class="table pp-table">
+		<thead><tr><th>{{ _("Request") }}</th><th>{{ _("Unit") }}</th><th>{{ _("Reported") }}</th><th>{{ _("Status") }}</th><th></th></tr></thead>
+		<tbody>
+		{% for r in requests %}
+		<tr>
+			<td><b>{{ r.subject }}</b><br><span class="text-muted">{{ r.name }}</span>
+				{% if r.resolution_notes %}<div class="pp-note">{{ r.resolution_notes }}</div>{% endif %}</td>
+			<td>{{ r.property_unit }}</td>
+			<td>{{ frappe.format(r.reported_on, {"fieldtype": "Date"}) }}</td>
+			<td><span class="pp-status pp-status-{{ r.status | replace(' ', '-') | lower }}">{{ _(r.status) }}</span></td>
+			<td class="text-right">
+				{% if r.status in ("Resolved", "Closed") and not r.tenant_rating %}
+				<div class="pp-rate" data-name="{{ r.name }}" role="group" aria-label="{{ _('Rate this repair') }}">
+					{% for i in range(1, 6) %}<button type="button" class="pp-star" data-value="{{ i }}" aria-label="{{ i }} {{ _('stars') }}">★</button>{% endfor %}
+				</div>
+				{% elif r.tenant_rating %}
+				<span class="pp-stars" aria-label="{{ (r.tenant_rating * 5) | round | int }} {{ _('stars') }}">{% for i in range(1, 6) %}{{ "★" if i <= (r.tenant_rating * 5) | round else "☆" }}{% endfor %}</span>
+				{% endif %}
+			</td>
+		</tr>
+		{% endfor %}
+		</tbody>
+	</table>
+	</div>
+	{% endif %}
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+(function () {
+	const form = document.getElementById("pp-request-form");
+	if (form) {
+		form.addEventListener("submit", (e) => {
+			e.preventDefault();
+			const data = Object.fromEntries(new FormData(form).entries());
+			const msg = form.querySelector(".pp-form-msg");
+			if (!data.subject.trim() || !data.description.trim()) {
+				msg.textContent = "{{ _('Please fill in the subject and description.') }}";
+				return;
+			}
+			const button = form.querySelector("button[type=submit]");
+			button.disabled = true;
+			frappe.call({
+				method: "property_pro.api.submit_maintenance_request",
+				args: data,
+				type: "POST",
+				callback: (r) => {
+					msg.textContent = "{{ _('Request {0} submitted. We will keep you posted by email.') }}".replace("{0}", r.message);
+					setTimeout(() => window.location.reload(), 1500);
+				},
+				always: () => { button.disabled = false; },
+			});
+		});
+	}
+	document.querySelectorAll(".pp-rate").forEach((group) => {
+		group.addEventListener("click", (e) => {
+			const star = e.target.closest(".pp-star");
+			if (!star) return;
+			frappe.call({
+				method: "property_pro.api.rate_maintenance_request",
+				args: { name: group.dataset.name, rating: star.dataset.value },
+				type: "POST",
+				callback: () => window.location.reload(),
+			});
+		});
+	});
+})();
+</script>
+{% endblock %}

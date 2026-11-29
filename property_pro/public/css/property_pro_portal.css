@@ -1,0 +1,49 @@
+/* PropertyPro tenant & owner portal */
+.pp-portal { max-width: 960px; display: grid; gap: 20px; }
+.pp-portal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pp-portal-title { font-size: 1.75rem; font-weight: 700; margin: 0; }
+.pp-subtitle { font-size: 1.1rem; font-weight: 600; margin: 8px 0 0; }
+.pp-card {
+	background: var(--card-bg, #fff); border: 1px solid var(--border-color, #dfe3e8); border-radius: 12px;
+	padding: 18px; display: grid; gap: 14px;
+}
+.pp-card-muted { opacity: .75; }
+.pp-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.pp-card-actions { display: flex; align-items: center; gap: 8px; }
+.pp-card-title { font-size: 1.25rem; font-weight: 700; margin: 0; }
+.pp-eyebrow { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted, #6c7680); }
+.pp-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.pp-stats > div {
+	background: var(--subtle-fg, #f4f6f8); border-radius: 8px; padding: 10px 12px; display: grid; gap: 2px;
+	font-variant-numeric: tabular-nums;
+}
+.pp-stats span { font-size: .8rem; color: var(--text-muted, #6c7680); }
+.pp-stats b { font-size: 1.05rem; }
+.pp-stats .pp-due b { color: var(--red-600, #c92a2a); }
+.pp-table td, .pp-table th { vertical-align: middle; font-variant-numeric: tabular-nums; }
+.pp-note { margin-top: 4px; font-size: .85rem; color: var(--text-muted, #6c7680); }
+.pp-status {
+	display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .78rem; font-weight: 600;
+	background: var(--gray-100, #f1f3f5); color: var(--gray-700, #495057); white-space: nowrap;
+}
+.pp-status-active, .pp-status-paid, .pp-status-resolved, .pp-status-closed { background: #e6f6ea; color: #2b8a3e; }
+.pp-status-unpaid, .pp-status-open, .pp-status-assigned, .pp-status-in-progress { background: #e7f0fd; color: #1c5fbf; }
+.pp-status-partly-paid, .pp-status-on-hold, .pp-status-renewed { background: #fff4e0; color: #b25e00; }
+.pp-status-overdue, .pp-status-terminated, .pp-status-cancelled { background: #fdecec; color: #c92a2a; }
+.pp-form { display: grid; gap: 12px; }
+.pp-form label { display: grid; gap: 4px; font-weight: 500; margin: 0; }
+.pp-form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.pp-form-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pp-form-msg { color: var(--text-muted, #6c7680); }
+.pp-rate { display: inline-flex; gap: 2px; }
+.pp-star {
+	border: 0; background: none; font-size: 1.2rem; line-height: 1; color: var(--gray-400, #ced4da); cursor: pointer; padding: 2px;
+}
+.pp-rate:hover .pp-star { color: #f59f00; }
+.pp-rate .pp-star:hover ~ .pp-star { color: var(--gray-400, #ced4da); }
+.pp-star:focus-visible { outline: 2px solid var(--primary, #2490ef); border-radius: 4px; }
+.pp-stars { color: #f59f00; letter-spacing: 1px; }
+.pp-property-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.pp-occupancy { height: 8px; background: var(--gray-100, #f1f3f5); border-radius: 999px; overflow: hidden; }
+.pp-occupancy-bar { height: 100%; background: #2b8a3e; border-radius: 999px; }
+.pp-property-meta { display: flex; justify-content: space-between; font-size: .85rem; color: var(--text-muted, #6c7680); }

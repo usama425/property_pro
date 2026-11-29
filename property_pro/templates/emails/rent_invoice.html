@@ -1,0 +1,13 @@
+<div style="font-family: Arial, Helvetica, sans-serif; color: #1f2933; max-width: 560px;">
+	<p>{{ _("Dear {0},").format(tenant_name) }}</p>
+	<p>{{ _("Your rent invoice for {0} at {1} is ready.").format(unit, property_name or "") }}</p>
+	<table style="border-collapse: collapse; margin: 12px 0;">
+		<tr><td style="padding: 4px 16px 4px 0; color: #64748b;">{{ _("Invoice") }}</td><td><b>{{ invoice }}</b></td></tr>
+		<tr><td style="padding: 4px 16px 4px 0; color: #64748b;">{{ _("Period") }}</td><td>{{ period }}</td></tr>
+		<tr><td style="padding: 4px 16px 4px 0; color: #64748b;">{{ _("Amount") }}</td><td><b>{{ amount }}</b></td></tr>
+		<tr><td style="padding: 4px 16px 4px 0; color: #64748b;">{{ _("Due Date") }}</td><td>{{ due_date }}</td></tr>
+	</table>
+	<p>{{ _("The invoice is attached. You can also view your lease and payment history in the tenant portal:") }}
+		<a href="{{ portal_link }}">{{ portal_link }}</a></p>
+	<p>{{ _("Regards,") }}<br>{{ company }}</p>
+</div>

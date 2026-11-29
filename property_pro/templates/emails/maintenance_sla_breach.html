@@ -1,0 +1,20 @@
+<div style="font-family: Arial, Helvetica, sans-serif; color: #1f2933; max-width: 640px;">
+	<p>{{ _("These maintenance requests have passed their resolution deadline:") }}</p>
+	<table style="border-collapse: collapse; width: 100%;">
+		<tr style="background: #f4f6f8; text-align: left;">
+			<th style="padding: 6px;">{{ _("Request") }}</th><th style="padding: 6px;">{{ _("Unit") }}</th>
+			<th style="padding: 6px;">{{ _("Priority") }}</th><th style="padding: 6px;">{{ _("Assigned To") }}</th>
+			<th style="padding: 6px;">{{ _("Due") }}</th>
+		</tr>
+		{% for r in rows %}
+		<tr style="border-bottom: 1px solid #e5e9f0;">
+			<td style="padding: 6px;"><a href="{{ base_url }}/desk/maintenance-request/{{ r.name }}">{{ r.name }}</a><br>{{ r.subject }}</td>
+			<td style="padding: 6px;">{{ r.property_unit }}</td>
+			<td style="padding: 6px;">{{ r.priority }}</td>
+			<td style="padding: 6px;">{{ r.assigned_to or _("Unassigned") }}</td>
+			<td style="padding: 6px;">{{ frappe.utils.format_datetime(r.due_by) }}</td>
+		</tr>
+		{% endfor %}
+	</table>
+	<p>{{ company }}</p>
+</div>

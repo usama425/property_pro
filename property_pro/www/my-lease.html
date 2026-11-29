@@ -1,0 +1,70 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("My Lease") }}{% endblock %}
+
+{% macro money(value) -%}{{ frappe.format(value or 0, {"fieldtype": "Currency"}) }}{%- endmacro %}
+{% macro day(value) -%}{{ frappe.format(value, {"fieldtype": "Date"}) if value else "" }}{%- endmacro %}
+
+{% block page_content %}
+<div class="pp-portal">
+	<div class="pp-portal-head">
+		<h1 class="pp-portal-title">{{ _("My Lease") }}</h1>
+		{% if tenant %}<a class="btn btn-primary btn-sm" href="/maintenance-requests">{{ _("Report an Issue") }}</a>{% endif %}
+	</div>
+
+	{% if not tenant %}
+		<div class="alert alert-warning">{{ _("Your login is not linked to a tenant record yet. Please contact the property office.") }}</div>
+	{% elif not leases %}
+		<p class="text-muted">{{ _("You have no leases yet.") }}</p>
+	{% endif %}
+
+	{% for lease in leases %}
+	<section class="pp-card {% if not lease.is_current %}pp-card-muted{% endif %}">
+		<div class="pp-card-head">
+			<div>
+				<div class="pp-eyebrow">{{ lease.property_name }}</div>
+				<h2 class="pp-card-title">{{ _("Unit") }} {{ lease.property_unit }}</h2>
+				<div class="text-muted">{{ day(lease.start_date) }} – {{ day(lease.termination_date or lease.end_date) }} · {{ lease.name }}</div>
+			</div>
+			<div class="pp-card-actions">
+				<span class="pp-status pp-status-{{ lease.status | lower }}">{{ _(lease.status) }}</span>
+				<a class="btn btn-default btn-xs" href="/api/method/property_pro.api.download_document?doctype=Lease%20Contract&name={{ lease.name | urlencode }}">{{ _("Lease PDF") }}</a>
+			</div>
+		</div>
+
+		<div class="pp-stats">
+			<div><span>{{ _("Monthly Rent") }}</span><b>{{ money(lease.monthly_rent) }}</b></div>
+			<div><span>{{ _("Billing") }}</span><b>{{ _(lease.billing_frequency) }}</b></div>
+			<div><span>{{ _("Deposit Held") }}</span><b>{{ money(lease.deposit_received) }}</b></div>
+			<div class="{% if lease.total_outstanding > 0 %}pp-due{% endif %}"><span>{{ _("Outstanding") }}</span><b>{{ money(lease.total_outstanding) }}</b></div>
+		</div>
+
+		<h3 class="pp-subtitle">{{ _("Rent Schedule") }}</h3>
+		<div class="table-responsive">
+		<table class="table pp-table">
+			<thead><tr>
+				<th>{{ _("Period") }}</th><th>{{ _("Due") }}</th><th class="text-right">{{ _("Amount") }}</th>
+				<th class="text-right">{{ _("Outstanding") }}</th><th>{{ _("Status") }}</th><th></th>
+			</tr></thead>
+			<tbody>
+			{% for row in lease.schedule %}
+			<tr>
+				<td>{{ day(row.period_start) }} – {{ day(row.period_end) }}</td>
+				<td>{{ day(row.due_date) }}</td>
+				<td class="text-right">{{ money(row.total_amount) }}</td>
+				<td class="text-right">{{ money(row.outstanding_amount) if row.sales_invoice else "" }}</td>
+				<td><span class="pp-status pp-status-{{ row.status | replace(' ', '-') | lower }}">{{ _(row.status) }}</span></td>
+				<td class="text-right">
+					{% if row.can_download %}
+					<a class="btn btn-default btn-xs" href="/api/method/property_pro.api.download_invoice?name={{ row.sales_invoice | urlencode }}">{{ _("Invoice") }}</a>
+					{% endif %}
+				</td>
+			</tr>
+			{% endfor %}
+			</tbody>
+		</table>
+		</div>
+	</section>
+	{% endfor %}
+</div>
+{% endblock %}

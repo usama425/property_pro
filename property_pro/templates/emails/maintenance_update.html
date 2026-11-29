@@ -1,0 +1,7 @@
+<div style="font-family: Arial, Helvetica, sans-serif; color: #1f2933; max-width: 560px;">
+	<p>{{ _("Dear {0},").format(tenant_name or "") }}</p>
+	<p>{{ _("Your maintenance request {0} ({1}) is now <b>{2}</b>.").format(request, subject, status) }}</p>
+	{% if notes %}<p style="background: #f4f6f8; padding: 8px 12px; border-radius: 6px;">{{ notes }}</p>{% endif %}
+	<p>{{ _("Track all your requests here:") }} <a href="{{ portal_link }}">{{ portal_link }}</a></p>
+	<p>{{ _("Regards,") }}<br>{{ company }}</p>
+</div>

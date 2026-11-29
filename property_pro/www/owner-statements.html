@@ -1,0 +1,62 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("Owner Statements") }}{% endblock %}
+
+{% macro money(value) -%}{{ frappe.format(value or 0, {"fieldtype": "Currency"}) }}{%- endmacro %}
+{% macro day(value) -%}{{ frappe.format(value, {"fieldtype": "Date"}) if value else "" }}{%- endmacro %}
+
+{% block page_content %}
+<div class="pp-portal">
+	<h1 class="pp-portal-title">{{ _("Owner Statements") }}</h1>
+	{% if not property_owner %}
+		<div class="alert alert-warning">{{ _("Your login is not linked to a property owner record yet.") }}</div>
+	{% else %}
+	<p class="text-muted">{{ _("Welcome, {0}").format(owner_name) }}</p>
+
+	<h2 class="pp-subtitle">{{ _("Your Properties") }}</h2>
+	<div class="pp-property-grid">
+		{% for p in properties %}
+		<div class="pp-card pp-property">
+			<div class="pp-eyebrow">{{ p.city or "" }}</div>
+			<h3 class="pp-card-title">{{ p.property_name }}</h3>
+			<div class="pp-occupancy" role="img" aria-label="{{ _('Occupancy {0}%').format(p.occupancy_rate or 0) }}">
+				<div class="pp-occupancy-bar" style="width: {{ p.occupancy_rate or 0 }}%"></div>
+			</div>
+			<div class="pp-property-meta">
+				<span><b>{{ (p.occupancy_rate or 0) | round(1) }}%</b> {{ _("occupied") }}</span>
+				<span>{{ p.occupied_units or 0 }}/{{ p.total_units or 0 }} {{ _("units") }}</span>
+			</div>
+		</div>
+		{% else %}
+		<p class="text-muted">{{ _("No properties are linked to you yet.") }}</p>
+		{% endfor %}
+	</div>
+
+	<h2 class="pp-subtitle">{{ _("Statements") }}</h2>
+	{% if not statements %}
+		<p class="text-muted">{{ _("No statements have been issued yet.") }}</p>
+	{% else %}
+	<div class="table-responsive">
+	<table class="table pp-table">
+		<thead><tr>
+			<th>{{ _("Period") }}</th><th class="text-right">{{ _("Collected") }}</th><th class="text-right">{{ _("Fee") }}</th>
+			<th class="text-right">{{ _("Expenses") }}</th><th class="text-right">{{ _("Net Payout") }}</th><th></th>
+		</tr></thead>
+		<tbody>
+		{% for s in statements %}
+		<tr>
+			<td>{{ day(s.from_date) }} – {{ day(s.to_date) }}<br><span class="text-muted">{{ s.name }}</span></td>
+			<td class="text-right">{{ money(s.total_collected) }}</td>
+			<td class="text-right">{{ money(s.management_fee) }}</td>
+			<td class="text-right">{{ money(s.total_expenses) }}</td>
+			<td class="text-right"><b>{{ money(s.net_payout) }}</b></td>
+			<td class="text-right"><a class="btn btn-default btn-xs" href="/api/method/property_pro.api.download_document?doctype=Owner%20Statement&name={{ s.name | urlencode }}">{{ _("PDF") }}</a></td>
+		</tr>
+		{% endfor %}
+		</tbody>
+	</table>
+	</div>
+	{% endif %}
+	{% endif %}
+</div>
+{% endblock %}

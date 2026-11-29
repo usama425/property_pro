@@ -1,0 +1,47 @@
+{
+ "app": "property_pro",
+ "creation": "2026-11-29 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "house",
+   "link_to": "Property Setup",
+   "link_type": "Sidebar",
+   "title": "Home"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "key",
+   "link_to": "Leasing",
+   "link_type": "Sidebar",
+   "title": "Leasing"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "wrench",
+   "link_to": "Property Maintenance",
+   "link_type": "Sidebar",
+   "title": "Maintenance"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "landmark",
+   "link_to": "Owner Accounting",
+   "link_type": "Sidebar",
+   "title": "Owner Accounting"
+  }
+ ],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "property_pro",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}
