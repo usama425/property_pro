@@ -120,7 +120,7 @@ Requires Frappe and ERPNext, v14, v15 or v16.
 ```bash
 cd ~/frappe-bench
 # get the app (the branch must match your Frappe version)
-bench get-app https://github.com/usama425/property_pro --branch version-15
+bench get-app https://github.com/usama425/property_pro --branch version-14
 
 # install on a site that already has ERPNext
 bench --site your-site.local install-app property_pro
