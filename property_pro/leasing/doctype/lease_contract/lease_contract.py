@@ -146,7 +146,7 @@ class LeaseContract(Document):
 		if not (settings.company and settings.rent_item):
 			frappe.msgprint(
 				_("Rent invoices will be raised once a Company and Rent Item are set in {0}.").format(
-					'<a href="/desk/property-settings">Property Settings</a>'
+					'<a href="/app/property-settings">Property Settings</a>'
 				),
 				indicator="orange",
 			)

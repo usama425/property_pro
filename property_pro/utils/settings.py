@@ -15,7 +15,7 @@ def require_setting(fieldname: str, settings=None):
 		frappe.throw(
 			_("Set {0} in {1} first.").format(
 				frappe.bold(_(label)),
-				'<a href="/desk/property-settings">{0}</a>'.format(_("Property Settings")),
+				'<a href="/app/property-settings">{0}</a>'.format(_("Property Settings")),
 			),
 			title=_("Setup Required"),
 		)
@@ -30,7 +30,7 @@ def get_company(doc=None) -> str:
 		company = frappe.db.get_single_value("Global Defaults", "default_company")
 	if not company:
 		frappe.throw(
-			_("Select a Company in {0}.").format('<a href="/desk/property-settings">Property Settings</a>'),
+			_("Select a Company in {0}.").format('<a href="/app/property-settings">Property Settings</a>'),
 			title=_("Setup Required"),
 		)
 	return company

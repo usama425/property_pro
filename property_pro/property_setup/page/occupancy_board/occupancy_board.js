@@ -99,7 +99,7 @@ class OccupancyBoard {
 				return `
 					<section class="pp-board-property">
 						<div class="pp-board-property-head">
-							<h4><a href="/desk/property/${encodeURIComponent(p.name)}">${esc(p.property_name)}</a></h4>
+							<h4><a href="/app/property/${encodeURIComponent(p.name)}">${esc(p.property_name)}</a></h4>
 							<span class="text-muted">${__("{0}% occupied · {1} units", [p.occupancy, p.units.length])}</span>
 						</div>
 						${rows}

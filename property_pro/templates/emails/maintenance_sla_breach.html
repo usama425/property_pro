@@ -8,7 +8,7 @@
 		</tr>
 		{% for r in rows %}
 		<tr style="border-bottom: 1px solid #e5e9f0;">
-			<td style="padding: 6px;"><a href="{{ base_url }}/desk/maintenance-request/{{ r.name }}">{{ r.name }}</a><br>{{ r.subject }}</td>
+			<td style="padding: 6px;"><a href="{{ base_url }}/app/maintenance-request/{{ r.name }}">{{ r.name }}</a><br>{{ r.subject }}</td>
 			<td style="padding: 6px;">{{ r.property_unit }}</td>
 			<td style="padding: 6px;">{{ r.priority }}</td>
 			<td style="padding: 6px;">{{ r.assigned_to or _("Unassigned") }}</td>

@@ -76,7 +76,7 @@ def send_renewal_alert(lease):
 			"property_name": lease.property_name,
 			"end_date": formatdate(lease.end_date),
 			"lease": lease.name,
-			"lease_link": get_url(f"/desk/lease-contract/{lease.name}"),
+			"lease_link": get_url(f"/app/lease-contract/{lease.name}"),
 			"company": _company_name(lease.company),
 		},
 		reference=lease,

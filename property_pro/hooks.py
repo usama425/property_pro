@@ -12,7 +12,7 @@ add_to_apps_screen = [
 		"name": "property_pro",
 		"logo": "/assets/property_pro/images/propertypro-logo.svg",
 		"title": "PropertyPro",
-		"route": "/desk/propertypro",
+		"route": "/app/propertypro",
 		"has_permission": "property_pro.utils.permissions.has_app_permission",
 	}
 ]

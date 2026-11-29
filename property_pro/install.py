@@ -111,7 +111,7 @@ def after_install():
 	create_custom_fields(get_custom_fields(), update=True)
 	setup_settings()
 	frappe.db.commit()
-	print(_("PropertyPro installed. Open /desk/propertypro to get started."))
+	print(_("PropertyPro installed. Open /app/propertypro to get started."))
 
 
 def after_migrate():
