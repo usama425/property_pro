@@ -49,8 +49,7 @@ class PropertySettings(Document):
 		if not self.company:
 			frappe.throw(_("Select a Company first."))
 		self.save()
-		created = create_defaults(self.company)
-		return created
+		return create_defaults(self.company)
 
 
 def _item_group() -> str | None:
