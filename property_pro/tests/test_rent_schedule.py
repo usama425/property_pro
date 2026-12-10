@@ -1,7 +1,10 @@
 # Copyright (c) 2026, Usama Abdullah and contributors
 # See license.txt
 
-from frappe.tests.utils import FrappeTestCase
+try:
+	from frappe.tests import UnitTestCase
+except ImportError:  # Frappe 14 and 15
+	from frappe.tests.utils import FrappeTestCase as UnitTestCase
 from frappe.utils import getdate
 
 from property_pro.leasing.report.tenant_aging.tenant_aging import bucket_for
@@ -16,7 +19,7 @@ from property_pro.utils.schedule import (
 )
 
 
-class TestRentSchedule(FrappeTestCase):
+class TestRentSchedule(UnitTestCase):
 	def test_monthly_full_year(self):
 		rows = build_rent_schedule("2026-01-01", "2026-12-31", 50000)
 		self.assertEqual(len(rows), 12)
