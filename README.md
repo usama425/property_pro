@@ -291,6 +291,12 @@ property_pro/
 
 > Add screenshots of the Occupancy Board, a Lease Contract with its rent schedule, the tenant portal and the Owner Statement print format.
 
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup, code style and how to run the tests, and use the [issue forms](https://github.com/usama425/property_pro/issues/new/choose) to report a bug or request a feature.
+
+Security problems should be reported privately as described in [SECURITY.md](SECURITY.md).
+
 ## License
 
 MIT. See [license.txt](license.txt).
